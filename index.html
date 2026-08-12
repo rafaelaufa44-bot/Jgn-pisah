@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jangan Jadi Asing 🎓</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg,#10172a,#243b55,#111827);
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 25px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px #0006;
+}
+
+h1 {
+  font-size: 45px;
+  margin: 10px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.big {
+  font-size: 70px;
+  animation: float 2s infinite;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.primary {
+  background: white;
+  color: #172033;
+}
+
+.lang {
+  background: #ffffff22;
+  color: white;
+  border: 1px solid white;
+}
+
+#game {
+  width: min(90vw,600px);
+  height: 380px;
+  background: #07111f;
+  border: 2px solid white;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  font-size: 35px;
+  cursor: pointer;
+  animation: spin 1s linear infinite;
+}
+
+#score {
+  font-size: 24px;
+  margin: 15px;
+}
+
+#message {
+  min-height: 30px;
+}
+
+.end {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  background: #0006;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PEMBUKA -->
+<section>
+
+  <div class="card">
+
+    <div class="big">🎓</div>
+
+    <h1>Perpisahan Kita</h1>
+
+    <p>
+      Sebuah perjalanan mungkin akan berakhir,
+      tapi kenangan yang kita buat bersama
+      akan selalu menjadi bagian dari cerita kita.
+    </p>
+
+    <button class="primary"
+      onclick="scrollToSection('kata')">
+      Mulai ✨
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- KATA-KATA -->
+<section id="kata">
+
+  <div class="card">
+
+    <h2>💌 Untuk Kalian</h2>
+
+    <p>
+      Kita pernah tertawa bersama,
+      bercanda bersama, belajar bersama,
+      bahkan melakukan hal-hal random
+      yang mungkin nanti bakal kita rindukan.
+    </p>
+
+    <p>
+      Setelah perpisahan ini,
+      mungkin kita akan mempunyai jalan
+      masing-masing.
+    </p>
+
+    <p class="end">
+      Tapi satu hal...
+    </p>
+
+    <h2>
+      "Nanti kita nggak boleh asing ya." ❤️
+    </h2>
+
+    <p id="languageText">
+      Jangan sampai nanti kita ketemu lagi
+      tapi cuma saling tersenyum seperti orang asing.
+    </p>
+
+    <button class="lang" onclick="gantiBahasa()">
+      Klik terus 🌍
+    </button>
+
+    <p id="languageName">🇮🇩 Bahasa Indonesia</p>
+
+  </div>
+
+</section>
+
+
+<!-- MINI GAME -->
+<section>
+
+  <div class="card">
+
+    <h2>⭐ Mini Game</h2>
+
+    <p>
+      Sebelum pergi, coba kumpulkan
+      sebanyak mungkin bintang kenangan!
+    </p>
+
+    <button class="primary" onclick="mulaiGame()">
+      ▶ Mulai Game
+    </button>
+
+    <div id="score">Skor: 0</div>
+
+    <div id="game"></div>
+
+    <p id="message"></p>
+
+  </div>
+
+</section>
+
+
+<!-- ENDING -->
+<section>
+
+  <div class="card">
+
+    <div class="big">🥹</div>
+
+    <h2>Kalau Suatu Hari Kita Bertemu...</h2>
+
+    <p>
+      Jangan pura-pura nggak kenal.
+    </p>
+
+    <p>
+      Jangan cuma lewat begitu saja.
+    </p>
+
+    <p>
+      Sapa aku.
+      Ceritakan bagaimana hidupmu.
+      Ceritakan apa yang sudah kamu capai.
+    </p>
+
+    <h2>
+      Karena kita pernah menjadi bagian
+      dari cerita satu sama lain. ❤️
+    </h2>
+
+    <button class="primary" onclick="pesanTerakhir()">
+      Pesan Terakhir 💌
+    </button>
+
+  </div>
+
+</section>
+
+
+<footer>
+  🎓 Sampai jumpa, bukan selamat tinggal.
+</footer>
+
+
+<script>
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+/* BAHASA */
+
+let bahasa = 0;
+
+const teks = [
+  {
+    name: "🇮🇩 Bahasa Indonesia",
+    text: "Jangan sampai nanti kita ketemu lagi tapi cuma saling tersenyum seperti orang asing."
+  },
+  {
+    name: "🇬🇧 English",
+    text: "I hope that when we meet again, we won't just smile at each other like strangers."
+  },
+  {
+    name: "🇯🇵 日本語",
+    text: "また会ったとき、知らない人みたいに笑うだけの関係になりませんように。"
+  },
+  {
+    name: "🇰🇷 한국어",
+    text: "다시 만났을 때 서로 모르는 사람처럼 웃기만 하는 사이가 되지 않았으면 좋겠어."
+  }
+];
+
+function gantiBahasa() {
+
+  bahasa++;
+
+  if (bahasa >= teks.length) {
+    bahasa = 0;
+  }
+
+  document.getElementById("languageText").innerText =
+    teks[bahasa].text;
+
+  document.getElementById("languageName").innerText =
+    teks[bahasa].name;
+}
+
+
+/* MINI GAME */
+
+let score = 0;
+let waktu = 20;
+let aktif = false;
+let timer;
+
+const game = document.getElementById("game");
+
+function mulaiGame() {
+
+  clearInterval(timer);
+
+  score = 0;
+  waktu = 20;
+  aktif = true;
+
+  document.getElementById("score").innerText =
+    "Skor: 0";
+
+  document.getElementById("message").innerText =
+    "Tangkap semua bintang! ⭐";
+
+  buatBintang();
+
+  timer = setInterval(function() {
+
+    waktu--;
+
+    if (waktu <= 0) {
+
+      clearInterval(timer);
+      aktif = false;
+      game.innerHTML = "";
+
+      let hasil = "";
+
+      if (score >= 20) {
+        hasil = "🔥 Gila! Kenanganmu banyak banget!";
+      } else if (score >= 10) {
+        hasil = "😎 Lumayan! Kamu cukup cepat!";
+      } else {
+        hasil = "😂 Coba lagi, jangan sampai kenangannya hilang!";
+      }
+
+      document.getElementById("message").innerText =
+        "⏰ Waktu habis! Skor: " + score + " — " + hasil;
+
+    }
+
+  },1000);
+}
+
+
+function buatBintang() {
+
+  if (!aktif) return;
+
+  game.innerHTML = "";
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.innerText = "⭐";
+
+  star.style.left =
+    Math.random() * (game.clientWidth - 50) + "px";
+
+  star.style.top =
+    Math.random() * (game.clientHeight - 50) + "px";
+
+  star.onclick = function() {
+
+    score++;
+
+    document.getElementById("score").innerText =
+      "Skor: " + score;
+
+    buatBintang();
+  };
+
+  game.appendChild(star);
+}
+
+
+/* ENDING */
+
+function pesanTerakhir() {
+
+  alert(
+    "❤️ Terima kasih sudah menjadi bagian dari cerita ini.\n\n" +
+    "Jangan lupa...\n" +
+    "Nanti kita nggak boleh asing ya. 🥹"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
+
+
